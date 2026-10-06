@@ -143,7 +143,7 @@ public class EngineForkchoiceUpdatedV4Test extends EngineForkchoiceUpdatedV3Test
   // ---- V4-specific tests ----
 
   @Test
-  public void shouldReturnInvalidSlotNumberParamsForNegativeSlotNumber() {
+  public void shouldReturnInvalidPayloadAttributesForNegativeSlotNumber() {
     final BlockHeader mockHeader = setupValidForkchoiceUpdate();
 
     final PayloadAttributesV4 payloadWithNegativeSlot =
@@ -163,7 +163,7 @@ public class EngineForkchoiceUpdatedV4Test extends EngineForkchoiceUpdatedV3Test
 
     assertThat(resp).isInstanceOf(JsonRpcErrorResponse.class);
     assertThat(((JsonRpcErrorResponse) resp).getErrorType())
-        .isEqualTo(RpcErrorType.INVALID_SLOT_NUMBER_PARAMS);
+        .isEqualTo(RpcErrorType.INVALID_PAYLOAD_ATTRIBUTES);
   }
 
   @Test
@@ -189,7 +189,7 @@ public class EngineForkchoiceUpdatedV4Test extends EngineForkchoiceUpdatedV3Test
   }
 
   @Test
-  public void shouldReturnInvalidTargetGasLimitParamsWhenTargetGasLimitMissing() {
+  public void shouldReturnInvalidPayloadAttributesWhenTargetGasLimitMissing() {
     final BlockHeader mockHeader = setupValidForkchoiceUpdate();
 
     final PayloadAttributesV4 payloadWithMissingTargetGasLimit =
@@ -209,7 +209,7 @@ public class EngineForkchoiceUpdatedV4Test extends EngineForkchoiceUpdatedV3Test
 
     assertThat(resp).isInstanceOf(JsonRpcErrorResponse.class);
     assertThat(((JsonRpcErrorResponse) resp).getErrorType())
-        .isEqualTo(RpcErrorType.INVALID_TARGET_GAS_LIMIT_PARAMS);
+        .isEqualTo(RpcErrorType.INVALID_PAYLOAD_ATTRIBUTES);
   }
 
   @Test

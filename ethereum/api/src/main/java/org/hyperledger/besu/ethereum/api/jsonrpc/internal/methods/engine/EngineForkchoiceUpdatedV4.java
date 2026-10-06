@@ -163,14 +163,14 @@ public final class EngineForkchoiceUpdatedV4<
   }
 
   private ValidationResult<RpcErrorType> validatePayloadAttributesV4(final PA attrs) {
+    // Attributes that do not match PayloadAttributesV4 are -38003 (amsterdam.md, fcU V4 point 1.1).
     // Any uint64 is a legal slot number, so only absence is rejected here.
     if (attrs.getSlotNumber() == null) {
-      return ValidationResult.invalid(
-          RpcErrorType.INVALID_SLOT_NUMBER_PARAMS, "Invalid slotNumber");
+      return ValidationResult.invalid(getInvalidPayloadAttributesError(), "Missing slotNumber");
     }
     if (attrs.getTargetGasLimit() == null) {
       return ValidationResult.invalid(
-          RpcErrorType.INVALID_TARGET_GAS_LIMIT_PARAMS, "Missing target gas limit field");
+          getInvalidPayloadAttributesError(), "Missing target gas limit field");
     }
     return ValidationResult.valid();
   }
